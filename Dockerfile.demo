@@ -1,0 +1,19 @@
+# Vulnerable Demo Container
+# This container intentionally exposes secrets for testing TraceLess
+
+FROM alpine:latest
+
+# Install basic utilities
+RUN apk add --no-cache bash curl
+
+# Set environment variables with secrets (BAD PRACTICE - for demo only!)
+ENV DB_PASSWORD="super_secret_db_password_123"
+ENV MYSQL_ROOT_PASSWORD="mysql_root_pass_456"
+ENV API_KEY="sk_live_1234567890abcdefghijklmnop"
+ENV AWS_SECRET_ACCESS_KEY="wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+ENV JWT_SECRET="my_super_secret_jwt_signing_key"
+ENV GITHUB_TOKEN="ghp_1234567890abcdefghijklmnopqrstuvwxyz"
+ENV STRIPE_SECRET_KEY="sk_test_51234567890"
+
+# Run a simple process that keeps running
+CMD ["sh", "-c", "echo 'Vulnerable demo running...'; while true; do sleep 30; done"]

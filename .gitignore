@@ -1,0 +1,39 @@
+# Binaries
+traceless
+traceless-*
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Build directory
+build/
+dist/
+
+# Test artifacts
+*.test
+*.out
+coverage.txt
+coverage.html
+
+# Go workspace files
+go.work
+go.work.sum
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
